@@ -25,7 +25,7 @@ namespace Sudoku
             vybranySloupec = -1;
             Text = "Sudoku";
             Width = 600;
-            Height = 700;
+            Height = 645;
             DoubleBuffered = true;
             //menu
             hlavniMenu = new MenuStrip();
@@ -56,6 +56,7 @@ namespace Sudoku
             Controls.Add(platnoHry);
             platnoHry.Paint += PlatnoHry_Paint;
             platnoHry.MouseClick += PlatnoHry_MouseClick;
+            platnoHry.SizeChanged += (s, e) => platnoHry.Invalidate();
             platnoHry.BringToFront();
         }
         private void PlatnoHry_Paint(object sender, PaintEventArgs e)
