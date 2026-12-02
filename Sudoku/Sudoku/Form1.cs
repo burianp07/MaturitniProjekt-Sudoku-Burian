@@ -58,7 +58,41 @@ namespace Sudoku
             platnoHry.MouseClick += PlatnoHry_MouseClick;
             platnoHry.SizeChanged += (s, e) => platnoHry.Invalidate();
             platnoHry.BringToFront();
+            KeyPreview = true;
+            KeyDown += Form1_KeyDown;
         }
+
+        private void Form1_KeyDown(object sender, KeyEventArgs e)
+        {
+            //zadavani cisla do vybrane bunky
+            if (vybranyRadek < 0 || vybranySloupec < 0) return;
+
+            if (herniDeska.Mrizka[vybranyRadek, vybranySloupec].JePevna) return;
+
+            int zadaneCislo = -1;
+
+            if (e.KeyCode >= Keys.D1 && e.KeyCode <= Keys.D9)
+            {
+                zadaneCislo = e.KeyCode - Keys.D1 + 1;
+            }
+           
+            else if (e.KeyCode >= Keys.NumPad1 && e.KeyCode <= Keys.NumPad9)
+            {
+                zadaneCislo = e.KeyCode - Keys.NumPad1 + 1;
+            }
+
+            if (zadaneCislo != -1)
+            {
+                herniDeska.Mrizka[vybranyRadek, vybranySloupec].Hodnota = zadaneCislo;
+                platnoHry.Invalidate();
+            }
+            else if (e.KeyCode == Keys.Back || e.KeyCode == Keys.Delete || e.KeyCode == Keys.D0 || e.KeyCode == Keys.NumPad0)
+            {
+                herniDeska.Mrizka[vybranyRadek, vybranySloupec].Hodnota = 0;
+                platnoHry.Invalidate();
+            }
+        }
+
         private void PlatnoHry_Paint(object sender, PaintEventArgs e)
         {
             Graphics grafika = e.Graphics;
